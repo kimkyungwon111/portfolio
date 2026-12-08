@@ -1,0 +1,189 @@
+[
+  {
+    "id": "01",
+    "title": "Objects of Attention",
+    "subtitle": "A study of everyday forms",
+    "category": "GRAPHIC",
+    "year": "2026",
+    "description": "A graphic exploration of overlooked objects and the visual language hidden in ordinary details.",
+    "concept": "Observing familiar forms from unfamiliar angles, then translating those discoveries into a compact visual system.",
+    "process": "Object photography → shape extraction → grid system → poster series",
+    "tools": [
+      "Illustrator",
+      "Photoshop"
+    ],
+    "role": "Concept, graphic design",
+    "cover": "",
+    "images": [
+      {
+        "src": "assets/projects/01/detail-1.svg",
+        "caption": "Poster 01 — reflected form"
+      },
+      {
+        "src": "assets/projects/01/detail-2.svg",
+        "caption": "Detail of the shape grid"
+      },
+      {
+        "src": "assets/projects/01/detail-3.svg",
+        "caption": "Poster series overview"
+      }
+    ],
+    "links": [],
+    "layout": "A",
+    "visibility": "public",
+    "mediaType": "image",
+    "vimeoUrl": "",
+    "videoRatio": "16:9",
+    "videoDescription": "",
+    "theme": "silver",
+    "createdAt": "2026-12-01T10:00:00+09:00",
+    "updatedAt": "2026-12-01T10:00:00+09:00"
+  },
+  {
+    "id": "02",
+    "title": "A Small World",
+    "subtitle": "Characters and little narratives",
+    "category": "ILLUSTRATION",
+    "year": "2026",
+    "description": "An illustration study built around character, atmosphere and playful visual storytelling.",
+    "concept": "Building a small visual world through shape, color and expressive details.",
+    "process": "",
+    "tools": [
+      "Procreate",
+      "Photoshop"
+    ],
+    "role": "Illustration",
+    "cover": "",
+    "images": [
+      {
+        "src": "assets/projects/02/detail-1.svg",
+        "caption": "Scene 01"
+      },
+      {
+        "src": "assets/projects/02/detail-2.svg",
+        "caption": "Character sheet"
+      },
+      {
+        "src": "assets/projects/02/detail-3.svg",
+        "caption": "Scene 02"
+      }
+    ],
+    "links": [],
+    "layout": "B",
+    "visibility": "public",
+    "mediaType": "image",
+    "vimeoUrl": "",
+    "videoRatio": "16:9",
+    "videoDescription": "",
+    "theme": "pink",
+    "createdAt": "2026-12-02T10:00:00+09:00",
+    "updatedAt": "2026-12-02T10:00:00+09:00"
+  },
+  {
+    "id": "03",
+    "title": "기억도감 / Memory Index",
+    "subtitle": "An archive of personal objects",
+    "category": "EDITORIAL",
+    "year": "2025",
+    "description": "An editorial project that treats objects as fragments of memory and personal history.",
+    "concept": "Organizing memories like an index: each object becomes an entry, and each entry opens a story.",
+    "process": "Collecting objects → writing entries → indexing system → book layout and binding",
+    "tools": [
+      "InDesign",
+      "Illustrator"
+    ],
+    "role": "Editorial design, writing",
+    "cover": "",
+    "images": [
+      {
+        "src": "assets/projects/03/detail-1.svg",
+        "caption": "Cover and spine"
+      },
+      {
+        "src": "assets/projects/03/detail-2.svg",
+        "caption": "Index spread"
+      },
+      {
+        "src": "assets/projects/03/detail-3.svg",
+        "caption": "Object entry spread"
+      }
+    ],
+    "links": [],
+    "layout": "C",
+    "visibility": "public",
+    "mediaType": "image",
+    "vimeoUrl": "",
+    "videoRatio": "16:9",
+    "videoDescription": "",
+    "theme": "cream",
+    "createdAt": "2026-12-03T10:00:00+09:00",
+    "updatedAt": "2026-12-03T10:00:00+09:00"
+  },
+  {
+    "id": "04",
+    "title": "Soft Signals",
+    "subtitle": "Identity system exploration",
+    "category": "BRANDING",
+    "year": "2025",
+    "description": "A visual identity study exploring the relationship between softness, clarity and recognition.",
+    "concept": "Creating a flexible identity language through a restrained palette and a set of adaptable graphic elements.",
+    "process": "Keyword research → symbol sketches → color and type system → applications",
+    "tools": [
+      "Illustrator",
+      "Photoshop"
+    ],
+    "role": "Brand identity",
+    "cover": "",
+    "images": [
+      {
+        "src": "assets/projects/04/detail-1.svg",
+        "caption": "Symbol variations"
+      },
+      {
+        "src": "assets/projects/04/detail-2.svg",
+        "caption": "Application mockup"
+      },
+      {
+        "src": "assets/projects/04/detail-3.svg",
+        "caption": "Color and type system"
+      }
+    ],
+    "links": [],
+    "layout": "C",
+    "visibility": "public",
+    "mediaType": "mixed",
+    "vimeoUrl": "",
+    "videoRatio": "1:1",
+    "videoDescription": "A short motion study of the identity's graphic elements.",
+    "theme": "lilac",
+    "createdAt": "2026-12-04T10:00:00+09:00",
+    "updatedAt": "2026-12-04T10:00:00+09:00"
+  },
+  {
+    "id": "05",
+    "title": "Moving Matter",
+    "subtitle": "Motion / video experiment",
+    "category": "MOTION",
+    "year": "2026",
+    "description": "A moving-image experiment exploring rhythm, transition, texture and the behavior of visual forms over time.",
+    "concept": "Using motion as another design material.",
+    "process": "",
+    "tools": [
+      "After Effects",
+      "Premiere Pro"
+    ],
+    "role": "Motion design, editing",
+    "cover": "",
+    "images": [],
+    "links": [],
+    "layout": "A",
+    "visibility": "public",
+    "mediaType": "video",
+    "vimeoUrl": "",
+    "videoRatio": "16:9",
+    "videoDescription": "Add the Vimeo link when the final video is ready.",
+    "theme": "dark",
+    "createdAt": "2026-12-05T10:00:00+09:00",
+    "updatedAt": "2026-12-05T10:00:00+09:00"
+  }
+]

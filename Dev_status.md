@@ -1,43 +1,51 @@
-# Development Status
+# 개발 현황 (Dev_status)
 
-## Completed
-- [x] Initial visual direction: white / silver / pink
-- [x] Fixed left vertical navigation on desktop
-- [x] Responsive compact navigation on mobile
-- [x] Hero section and abstract visual composition
-- [x] Selected works grid
-- [x] Category filtering (Vanilla JavaScript)
-- [x] Project detail dialog
-- [x] About and Contact sections
-- [x] README and starter folder structure
-- [x] `main.js` loads projects from `data/projects.json` (single data source)
-- [x] Cover images, detail galleries and Vimeo embeds supported via JSON fields
-- [x] Dialog visual sizing, filter counts/`aria-pressed`, focus styles, contact links, small-text sizes fixed
+> ✅ 완료 · 🧪 모의 테스트만 완료(실제 계정 연결 전) · ⬜ 할 일
 
-- [x] 3-page structure: `index.html` (gallery), `project.html?id=` (detail), `about.html` (about + contact)
-- [x] Detail templates A (visual gallery) / B (editorial) / C (case study), chosen per project via `layout`
-- [x] Empty fields hidden; image lightbox (keyboard ← → Esc); lazy-loaded images; previous / next project
-- [x] Data schema matches the course spec: process, role, images + captions (max 5), links, visibility, mediaType (image / video / mixed), vimeoUrl, videoRatio (16:9 / 9:16 / 1:1), videoDescription, createdAt / updatedAt
-- [x] Private projects (`visibility: "private"`) never rendered — tested locally with a private entry (removed before publishing: the repo is public)
-- [x] All project data rendered with textContent / setAttribute (no innerHTML with data); image paths and links validated
-- [x] Vimeo: official hosts + numeric ID only, private hash kept, no autoplay — tested valid / hash / wrong host / javascript: URLs
-- [x] Browser check (Playwright, 1440px + 390px): all pages, filters, lightbox, pager, not-found state
+## 변경 이력
 
-## To do
-- [ ] Remove sample images in `assets/projects/` before submission
-- [ ] Replace sample project titles, descriptions and years with final portfolio content
-- [ ] Add original project cover images and detail images
-- [ ] Add at least three real projects
-- [ ] Add at least one real video or mixed-media project
-- [ ] Add Vimeo embed and verify privacy/embed settings
-- [x] Update email and Instagram destinations
-- [x] Add GitHub link (github.com/kimkyungwon111)
-- [ ] Connect Google Form and Google Sheet
-- [ ] Implement and test Apps Script publishing to GitHub
-- [ ] Keep GitHub token in Apps Script Script Properties only
-- [x] Test mobile screenshots and responsive behavior (390px / 1440px checked)
-- [ ] Deploy to GitHub Pages and verify the public URL
-- [ ] Final accessibility, link and content review
+### v0.1 — 스타터
+- ✅ 비주얼 방향: 화이트 / 실버 / 핑크, 콘셉트 "A COLLECTION OF EXPERIMENTS."
+- ✅ 데스크톱 고정 세로 내비게이션, 모바일 상단 가로 내비게이션
+- ✅ 히어로, 작품 그리드, 카테고리 필터, 상세 팝업, About · Contact
 
-## Current limitation
-The project registration pipeline is not implemented. The website reads sample data from `data/projects.json`; the Apps Script pipeline would write to that same file.
+### v0.2 — 데이터 분리 · 버그 수정
+- ✅ `js/main.js`가 `data/projects.json`을 불러오도록 변경 (데이터 소스 하나로 통일)
+- ✅ 상세 이미지 높이 0 버그, 필터 `aria-pressed`, 포커스 표시, 연락처 링크, 모바일 작은 글자 수정
+- ✅ 이메일 · 인스타그램 · GitHub 링크 적용
+
+### v0.3 — 과제 구조 반영
+- ✅ 3페이지 구조: `index.html`(갤러리) · `project.html?id=`(상세) · `about.html`(소개·연락처)
+- ✅ 상세 템플릿 A 비주얼 갤러리 / B 에디토리얼 / C 프로젝트 설명형 (작품별 `layout`)
+- ✅ 빈 항목 숨김, 이미지 지연 로딩, 라이트박스(← → Esc), 이전/다음 작품
+- ✅ 데이터 항목 확장: 제작 과정, 역할, 이미지+캡션(최대 5), 외부 링크, 공개 여부, 작품 유형(image/video/mixed), Vimeo 주소, 영상 비율(16:9 · 9:16 · 1:1), 영상 설명, 등록·수정 시간
+- ✅ 비공개 작품 미표시 (로컬에서 비공개 테스트 항목으로 확인 후, 공개 저장소에는 넣지 않음)
+- ✅ 데이터는 `textContent` / `setAttribute`로만 표시, 이미지 경로 · 링크 검증
+- ✅ Vimeo: 공식 호스트 + 숫자 ID만 허용, 비공개 해시 유지, 자동재생 없음 (정상 / 해시 / 다른 호스트 / `javascript:` 주소 테스트)
+- ✅ Playwright로 1440px · 390px 전체 페이지 확인
+
+### v0.4 — 자동 발행 · 문서
+- 🧪 `scripts/Code.gs` 구현
+  - 설치형 폼 제출 트리거 + "지금 전체 동기화" 메뉴 + "설정 확인" 메뉴
+  - 시트 → 검증 → 공개 작품만 `data/projects.json` 생성, ID · 등록/수정 시간 자동 관리
+  - Drive 이미지 형식·용량 확인 후 `assets/projects/<ID>/` 웹 게시용 사본
+  - Git blob SHA 비교로 바뀐 파일만 업로드, 하나의 커밋으로 발행, `force:false` 브랜치 갱신 → 실패 시 이전 상태 유지
+  - 비공개 전환 · 행 삭제 시 JSON과 이미지 제거, LockService로 중복 실행 방지, "발행 로그" 시트
+  - 토큰은 Script Properties에만 저장
+  - Node 모의 테스트 32개 통과 (데이터 변환, Vimeo 검증, Git SHA = `git hash-object`, 커밋 구성)
+- ✅ 한국어 README: 폼 질문표, 시트 연결, 토큰, Apps Script, 트리거, 배포, 문제 해결, 보안
+
+## 할 일
+- ⬜ GitHub Pages 배포 후 실제 주소 확인
+- ⬜ Google Form 만들기 (README 6-1 질문표 그대로) · 응답 시트 연결
+- ⬜ Fine-grained 토큰 생성 · Script Properties 등록 · 트리거 설치
+- ⬜ 테스트 작품 제출 → 발행 로그 · 커밋 · 사이트 반영 확인
+- ⬜ 수정 / 비공개 전환 / 삭제 시나리오 실제 확인
+- ⬜ 실제 작품 3개 이상 등록 (영상 또는 이미지+영상 1개 포함)
+- ⬜ Vimeo 영상 업로드 · 임베드 설정 · 실제 페이지 재생 확인
+- ⬜ 휴대폰 실기기 화면 캡처
+- ⬜ 최종 접근성 · 링크 · 콘텐츠 점검
+
+## 현재 한계
+- 사이트의 작품 5개와 `assets/projects/` 이미지는 샘플입니다. 첫 자동 발행 때 시트의 작품으로 교체됩니다.
+- Apps Script에는 이미지 크기 줄이기 기능이 없어, 큰 이미지는 업로드 전에 1MB 이하로 줄이는 것을 권장합니다.

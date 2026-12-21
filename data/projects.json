@@ -16,15 +16,20 @@
     "idea": "테스트용 드로잉입니다.",
     "tools": [],
     "links": [],
-    "gallery": [],
+    "gallery": [
+      [
+        "projects/work-01/detail-1.jpg",
+        "Test drawing 1"
+      ]
+    ],
     "layout": "A",
     "visibility": "public",
     "mediaType": "image",
     "vimeoUrl": "",
     "videoRatio": "16:9",
     "videoDescription": "",
-    "createdAt": "2026-12-21T01:07:09.248Z",
-    "updatedAt": "2026-12-21T01:07:09.248Z"
+    "createdAt": "2026-12-21T01:23:35.216Z",
+    "updatedAt": "2026-12-21T01:23:35.216Z"
   },
   {
     "id": "hierarchy",

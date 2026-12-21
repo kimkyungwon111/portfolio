@@ -1,243 +1,142 @@
-# KIM KYUNGWON — Portfolio
+# KIM KYUNGWON — A Collection of Experiments
 
-**A COLLECTION OF EXPERIMENTS.**
-Google Forms로 작품을 등록하면 Apps Script가 GitHub에 자동 발행하고, GitHub Pages에서 디자인 템플릿이 적용된 포트폴리오로 공개되는 웹사이트입니다.
+김경원의 포트폴리오 웹사이트입니다. HTML/CSS/JavaScript 정적 사이트이고,
+Google Forms로 작품을 등록하면 Apps Script가 GitHub에 자동으로 발행합니다.
 
 - 배포 주소: https://kimkyungwon111.github.io/portfolio/
 - 저장소: https://github.com/kimkyungwon111/portfolio
 - 과목: P-실무 프로젝트 (가천대학교 시각디자인)
 
----
-
-## 1. 전체 구조
+## 1. 구조
 
 ```text
-Google Forms ─▶ Google Drive (이미지 원본) + Google Sheets (작품 정보) + Vimeo URL
-                                   │
-                                   ▼
-                       Apps Script (scripts/Code.gs)
-             공개 작품만 선별 · 검증 · 이미지 웹용 사본 생성
-                                   │  GitHub API (하나의 커밋)
-                                   ▼
-                GitHub 저장소 ─▶ GitHub Pages (자동 재배포)
+Google Forms ─▶ Drive(이미지 원본) + Sheets(작품 정보) + Vimeo URL
+                              │
+                              ▼
+                  Apps Script (scripts/Code.gs)
+      공개 작품만 선별 · 검증 · 이미지 웹용 사본 · 직접 만든 작품과 합치기
+                              │  GitHub API (하나의 커밋)
+                              ▼
+            GitHub 저장소 ─▶ GitHub Pages (자동 재배포)
 ```
-
-| 역할 | 담당 |
-|---|---|
-| 디자인 | HTML 구조, CSS 변수 기반 디자인 시스템, 반응형 레이아웃 |
-| 콘텐츠 관리 | Forms 입력, Drive 이미지 원본, Sheets 메타데이터, Vimeo 영상 |
-| 배포 | Apps Script → GitHub (`data/projects.json`, `assets/projects/`) → Pages |
-
-### 디자인 콘셉트
-- 키워드: 실험, 아카이브, 형태 연구
-- 팔레트: 화이트 / 실버 / 핑크 (`css/style.css` 상단 CSS 변수)
-- 서체: Manrope(제목·본문), DM Mono(라벨·메타 정보), Georgia Italic(강조)
-- 레이아웃: 데스크톱은 왼쪽 고정 세로 내비게이션, 모바일은 상단 가로 내비게이션. 비대칭 2열(넓은 화면 3열) 작품 그리드
-
-## 2. 폴더 구조
 
 ```text
 .
-├── index.html          # 메인: 히어로 + 작품 갤러리 + 카테고리 필터
-├── project.html        # 작품 상세 (project.html?id=01) — A/B/C 템플릿
-├── about.html          # 소개 + 연락처
-├── css/style.css       # 디자인 시스템 · 반응형
-├── js/common.js        # 공통: 데이터 로딩, 공개 작품 선별, 입력 검증, DOM 생성
-├── js/main.js          # 갤러리 · 필터
-├── js/project.js       # 상세 템플릿 · 이미지 확대(라이트박스) · 이전/다음 작품
-├── data/projects.json  # 공개 작품 데이터 (Apps Script가 자동 생성)
-├── assets/projects/    # 웹 게시용 이미지 사본 (Apps Script가 자동 생성)
-├── scripts/Code.gs     # Apps Script 발행 코드 (시트에 붙여넣어 사용)
+├── index.html            # 한 페이지 앱: 홈 · 작품 목록 · 상세 · About · Contact (#주소로 이동)
+├── style.css             # 전체 디자인 · 반응형
+├── app.js                # 화면 구성 · 필터 · 상세 템플릿 · 이미지 확대 · 데이터 불러오기
+├── data/projects.json    # 작품 데이터 (직접 만든 작품 + 폼으로 등록한 작품)
+├── data/projects.js      # 같은 내용. 폴더에서 index.html을 바로 열 때 사용
+├── assets/               # 작품 이미지. 폼 작품 이미지는 assets/projects/<ID>/ 에 자동 저장
+├── scripts/Code.gs       # 자동 발행 스크립트 (응답 시트에 붙여넣어 사용)
+├── scripts/CreateForm.gs # 작품 등록 폼 + 응답 시트 자동 생성 (처음 한 번)
 ├── .nojekyll
 ├── README.md
-└── Dev_status.md       # 개발 이력
+└── Dev_status.md
 ```
 
-## 3. 웹사이트 기능
+## 메인 화면 구성
+- 첫 접속 시 콜라주 영역에서만 6초 무음 인트로 영상(`assets/portfolio-intro.mp4`)이 재생되고, 끝나면 작품 카드가 차례로 나타납니다. Skip 버튼 · Esc로 건너뛸 수 있고, 동작 줄이기 설정을 켠 사용자에게는 재생하지 않습니다.
+- 콜라주의 작품 4장은 핑크로 보정한 별도 이미지를 사용합니다: `home-hierarchy-pink.jpg`, `home-lyrics-pink.jpg`, `home-oav-pink.jpg`, `home-act-ii-pink.jpg`. 카테고리와 상세 페이지는 원본을 그대로 씁니다.
+- Marketing의 **LEGO Ad video**는 `assets/lego-ad.mp4`와 `assets/lego-ad-cover-yellow.png`가 필요합니다.
 
-- **갤러리**: 카테고리 필터(GRAPHIC · ILLUSTRATION · BRANDING · EDITORIAL · MOTION), 개수 자동 표시, 작품 없는 카테고리 비활성화
-- **상세 페이지 템플릿** (폼에서 작품마다 선택)
-  - **A — 비주얼 갤러리**: 큰 이미지 중심, 정보는 간결하게
-  - **B — 에디토리얼**: 왼쪽 고정 텍스트 + 오른쪽 이미지·캡션
-  - **C — 프로젝트 설명형**: 정보 표 + 번호가 붙은 섹션(개요 · 콘셉트 · 과정 · 영상 · 결과물)
-- 빈 항목은 표시하지 않음
-- 이미지 지연 로딩, 클릭 시 확대(← → 키로 넘김, Esc로 닫기), 이전/다음 작품 이동
-- **Vimeo 영상**: 이미지 / 동영상 / 이미지+동영상 작품 지원, 비율 16:9 · 9:16 · 1:1, 자동재생 없음
-- **보안**: 작품 데이터는 `textContent` 등 안전한 DOM API로만 표시. 이미지 경로·외부 링크·Vimeo 주소 검증. `visibility`가 `public`이 아닌 작품은 표시하지 않음
+> GitHub는 파일 하나가 **100MB**를 넘으면 받지 않습니다(웹 업로드는 25MB). 영상이 크면 Vimeo에 올리고 폼으로 Vimeo 주소를 등록하는 방식이 과제 안내와도 맞습니다.
 
-## 4. 로컬에서 실행하기
+## 2. 로컬에서 확인
 
-`data/projects.json`을 불러오기 때문에 `index.html`을 더블클릭해서 열면 작품이 보이지 않습니다(브라우저 보안 정책). 로컬 서버로 여세요.
+압축을 풀고 `index.html`을 브라우저로 열면 됩니다. (`data/projects.js` 덕분에 서버 없이도 작품이 보입니다)
+실제 배포 환경과 똑같이 보려면 `python3 -m http.server 8000` 후 `http://localhost:8000` 접속.
 
-```bash
-python3 -m http.server 8000
-```
+## 3. 작품 데이터 (`data/projects.json`)
 
-브라우저에서 `http://localhost:8000` 접속. VS Code의 Live Server 확장도 사용할 수 있습니다.
+- **직접 만든 작품**: `source` 항목이 없는 작품. Apps Script가 절대 지우거나 바꾸지 않습니다. 고치려면 이 파일을 직접 수정하세요. (수정 후 `data/projects.js`에도 같은 내용이 필요하면 폼 동기화를 한 번 실행하면 다시 만들어집니다)
+- **폼으로 등록한 작품**: `"source": "form"`, ID는 `work-01`, `work-02` …. 시트 내용으로 매번 다시 만들어집니다.
+- `"visibility": "private"`인 작품은 사이트에 표시되지 않습니다. 단, 저장소가 공개라 파일에서는 보이므로 폼 작품은 비공개면 아예 JSON에 넣지 않습니다.
 
----
+| 항목 | 설명 |
+|---|---|
+| `id` | 주소에 쓰임 (`#project/work-01`) |
+| `cat` | `illustration` · `branding` · `marketing` · `editorial` (+ 있으면 `motion`, `graphic` 필터가 자동으로 생김) |
+| `title`, `ko`, `year`, `type` | 제목, 한글 부제, 연도, Discipline |
+| `desc`, `en`, `idea` | 소개, 영문 소개, Concept & process |
+| `img`, `alt` | 대표 이미지(`assets/` 뒤의 경로)와 대체 텍스트 |
+| `gallery` | `[["이미지 경로", "캡션"], …]` |
+| `deck` / `printGrid` | 상세 템플릿: 발표 슬라이드형 / 2열 펼침면 그리드 |
+| `tools`, `links` | 상세 정보에 표시 |
+| `video` | `assets/` 안의 영상 파일 (예: `lego-ad.mp4`). 직접 만든 작품용 |
+| `vimeoUrl`, `videoRatio`, `videoDescription` | Vimeo 영상 (16:9 · 9:16 · 1:1). 폼으로 등록하는 영상 작품용 |
 
-## 5. GitHub Pages 배포
+### 폼의 레이아웃 선택 → 상세 템플릿
 
-1. GitHub에서 **New repository** → 이름 `portfolio` → **Public** → Create repository
-2. 저장소 화면의 **uploading an existing file** (또는 **Add file › Upload files**)에서 이 폴더 **안의** 파일·폴더 전체를 끌어다 놓고 **Commit changes**
-   - `index.html`이 저장소 최상위에 있어야 합니다.
-3. **Settings › Pages** → Source: **Deploy from a branch** → Branch: **main** / **(root)** → **Save**
-4. 1~3분 후 `https://kimkyungwon111.github.io/portfolio/` 에서 확인
+| 폼 선택 | 사이트 템플릿 |
+|---|---|
+| A — 비주얼 갤러리 | 기본형. 일러스트 카테고리는 그림과 정보가 나란히 놓이는 형태 |
+| B — 에디토리얼 | 2열 펼침면 그리드 (책 · 인쇄물) |
+| C — 프로젝트 설명형 | 발표 슬라이드형 (이미지를 한 장씩 크게, 콘셉트를 먼저) |
 
-> GitHub Pages는 변경 후 재배포 과정이 있어 즉시 반영되지 않을 수 있습니다(보통 1~3분). 상단 **Actions** 탭에서 배포 진행 상황을 볼 수 있습니다.
+## 4. GitHub에 올리기 (기존 저장소를 새 사이트로 바꾸기)
 
----
+파일이 많아서 **GitHub Desktop**을 권장합니다. (웹 업로드는 한 번에 100개 제한)
 
-## 6. 자동 등록 시스템 설정 (Google Forms → GitHub)
+1. https://desktop.github.com 설치 → GitHub 계정으로 로그인
+2. **File › Clone repository** → `kimkyungwon111/portfolio` → 내 컴퓨터에 받기
+3. 받은 폴더에서 `.git` 폴더(숨김)만 남기고 **기존 파일을 모두 삭제** (`about.html`, `project.html`, `css/`, `js/`, `data/`, `assets/`, `scripts/` 등)
+4. 새 사이트 파일을 전부 복사해 넣기: `index.html`, `style.css`, `app.js`, `data/`, `assets/`(원본 이미지 전체), `scripts/`, `README.md`, `Dev_status.md`, `.nojekyll`
+5. GitHub Desktop 왼쪽 아래 Summary에 `새 포트폴리오 사이트로 교체` 입력 → **Commit to main** → 위쪽 **Push origin**
+6. 1~3분 뒤 배포 주소에서 확인. (Pages 설정은 이미 되어 있으므로 다시 할 필요 없음)
 
-### 6-1. Google Form 만들기
+## 5. 자동 등록 시스템 설정
 
-[Google Forms](https://forms.google.com/)에서 빈 양식을 만들고 아래 질문을 추가합니다.
-**질문 제목은 표와 똑같이 입력하세요.** Apps Script가 시트의 머리글(질문 제목)로 항목을 찾습니다. 제목을 바꾸고 싶다면 `Code.gs` 상단 `FIELDS`도 같이 바꿔야 합니다.
+### 처음 설정하는 경우
+1. `scripts/CreateForm.gs`를 [script.google.com](https://script.google.com) 새 프로젝트에 붙여넣고 `createPortfolioForm` 실행 → 폼과 응답 시트가 만들어짐
+2. 폼의 **📷 이미지 업로드** 아래에 파일 업로드 질문 2개 추가: `대표 이미지`(이미지, 1개, 10MB) · `상세 이미지`(이미지, 5개, 10MB)
+3. 아래 "이미 설정한 경우"의 2~5번 진행
 
-| 질문 제목 | 유형 | 필수 | 선택지 / 입력 안내 |
-|---|---|---|---|
-| 작품 제목 | 단답형 | ✔ | |
-| 부제목 | 단답형 | | |
-| 카테고리 | 객관식 | ✔ | `GRAPHIC` / `ILLUSTRATION` / `BRANDING` / `EDITORIAL` / `MOTION` |
-| 제작 연도 | 단답형(숫자) | ✔ | 예: 2026 |
-| 프로젝트 소개 | 장문형 | ✔ | |
-| 디자인 콘셉트 | 장문형 | | |
-| 제작 과정 | 장문형 | | 단계를 `→`로 구분하면 번호 목록으로 표시. 예: `조사 → 스케치 → 완성` |
-| 제작 도구 | 단답형 | | 쉼표로 구분. 예: `Illustrator, Photoshop` |
-| 역할 | 단답형 | | 예: `Concept, graphic design` |
-| 대표 이미지 | 파일 업로드 | | 이미지만 허용, 파일 1개, 최대 10MB (권장 1MB 이하) |
-| 상세 이미지 | 파일 업로드 | | 이미지만 허용, 파일 최대 5개 |
-| 이미지 캡션 | 장문형 | | 상세 이미지 순서대로 **한 줄에 하나씩** |
-| 외부 링크 | 장문형 | | 한 줄에 하나. `이름 \| https://주소` 형식. 예: `Behance \| https://behance.net/...` |
-| 레이아웃 | 객관식 | ✔ | `A — 비주얼 갤러리` / `B — 에디토리얼` / `C — 프로젝트 설명형` |
-| 작품 유형 | 객관식 | ✔ | `이미지` / `동영상` / `이미지 + 동영상` |
-| Vimeo 영상 주소 | 단답형 | | 예: `https://vimeo.com/123456789` |
-| 영상 비율 | 객관식 | | `16:9` / `9:16` / `1:1` |
-| 영상 설명 | 장문형 | | |
-| 공개 여부 | 객관식 | ✔ | `공개` / `비공개` |
+### 이미 설정한 경우 (기존 폼 · 시트 · 토큰 그대로 사용)
+1. GitHub에 새 사이트를 먼저 올립니다(4번). **`data/projects.json`이 저장소에 없으면 직접 만든 작품을 지키기 위해 발행이 멈춥니다.**
+2. 응답 시트 › **확장 프로그램 › Apps Script** → 기존 코드를 지우고 새 `scripts/Code.gs` 전체를 붙여넣고 저장
+3. 시트 새로고침 → **포트폴리오 › 폼 질문 업데이트 (새 사이트용)** 실행
+   - 카테고리가 ILLUSTRATION · BRANDING · MARKETING · EDITORIAL & PRINT · MOTION 으로 바뀜
+   - `작업 분야`, `영문 소개` 질문이 추가됨
+   - 처음 실행하면 폼 수정 권한을 추가로 묻습니다 → 허용
+4. **포트폴리오 › 설정 확인** → 모두 ✓ 인지 확인 (직접 만든 작품 수가 12개로 나와야 함)
+5. **포트폴리오 › 폼 제출 트리거 설치** (이미 설치했다면 다시 해도 됨)
 
-양식 설정:
-- **설정 › 응답**: "로그인 필요"를 켜고, 응답자를 본인(또는 지정된 사용자)으로 제한합니다. 파일 업로드 질문을 쓰면 응답자는 Google 계정 로그인이 필요합니다. 학교 계정은 업로드 정책을 확인하세요.
-- 이미지는 JPG / PNG / WebP / GIF만 사이트에 표시됩니다. (아이폰 HEIC는 변환 후 업로드)
+### GitHub 토큰 (처음 한 번)
+GitHub › Settings › Developer settings › Personal access tokens › **Fine-grained tokens** › Generate new token
+- Repository access: **Only select repositories** → `portfolio`
+- Permissions: **Contents: Read and write**만
+- 만료일 지정. 토큰은 Apps Script **스크립트 속성**의 `GITHUB_TOKEN`에만 저장 (`GITHUB_OWNER`=`kimkyungwon111`, `GITHUB_REPO`=`portfolio`)
 
-### 6-2. 응답 시트 연결
-
-1. 폼 편집 화면 **응답** 탭 → **Sheets에 연결** (스프레드시트 아이콘) → 새 스프레드시트 만들기
-2. 시트의 공유 설정은 본인만 유지합니다.
-3. 시트에 작품 순서를 직접 정하고 싶다면 오른쪽에 `정렬 순서` 열을 추가하고 숫자를 적습니다(작을수록 앞). 비워두면 최근 등록 순입니다.
-
-> 스크립트가 처음 실행되면 시트 오른쪽에 `ID`, `등록 시간`, `수정 시간`, `내용 해시` 열을 자동으로 추가합니다. **`ID` 값은 사이트 주소(project.html?id=01)에 쓰이므로 바꾸지 마세요.**
-
-### 6-3. GitHub 토큰 만들기
-
-1. GitHub 오른쪽 위 프로필 › **Settings** › 맨 아래 **Developer settings** › **Personal access tokens** › **Fine-grained tokens** › **Generate new token**
-2. 설정
-   - Token name: `portfolio-apps-script`
-   - Expiration: 학기 종료 이후 날짜 (만료되면 새로 만들어 교체)
-   - Repository access: **Only select repositories** → `portfolio` 하나만
-   - Permissions › Repository permissions › **Contents: Read and write** (나머지는 건드리지 않음)
-3. **Generate token** → `github_pat_...` 토큰을 복사합니다. 이 화면을 벗어나면 다시 볼 수 없습니다.
-
-> ⚠️ 토큰은 비밀번호와 같습니다. 코드, README, 시트 셀, 카카오톡 등에 붙여넣지 마세요. 아래 스크립트 속성에만 저장합니다.
-
-### 6-4. Apps Script 설치
-
-1. 응답 시트에서 **확장 프로그램 › Apps Script**
-2. 기본 `Code.gs` 내용을 모두 지우고 이 저장소의 `scripts/Code.gs` 전체를 붙여넣고 저장(💾)
-3. 왼쪽 **프로젝트 설정(⚙️)** › 맨 아래 **스크립트 속성** › **스크립트 속성 추가**
-
-   | 속성 | 값 |
-   |---|---|
-   | `GITHUB_TOKEN` | 6-3에서 복사한 토큰 |
-   | `GITHUB_OWNER` | `kimkyungwon111` |
-   | `GITHUB_REPO` | `portfolio` |
-   | `GITHUB_BRANCH` | `main` (생략 가능) |
-
-4. 시트 탭으로 돌아와 **새로고침** → 상단에 **포트폴리오** 메뉴가 생깁니다.
-5. **포트폴리오 › 설정 확인** 실행
-   - 처음 실행하면 **권한 승인** 창이 뜹니다: 계정 선택 → "확인되지 않은 앱" 화면이면 **고급 › (안전하지 않음)으로 이동** → **허용**
-     (본인이 만든 스크립트라서 나오는 안내입니다. 시트·Drive 읽기, 외부 서비스(GitHub) 연결, 트리거 권한을 요청합니다.)
-   - 모든 항목에 ✓가 나오면 성공
-6. **포트폴리오 › 폼 제출 트리거 설치** 실행 — 이제 폼이 제출될 때마다 자동으로 발행됩니다.
-
-### 6-5. 테스트
-
-1. 폼에서 테스트 작품을 하나 제출합니다 (공개 여부: `공개`).
-2. 시트에 생긴 **발행 로그** 시트에서 `성공`을 확인합니다.
-3. GitHub 저장소 **Commits**에 `Publish portfolio (폼 제출)...` 커밋이 생겼는지 확인합니다.
-4. 1~3분 뒤 배포 주소에서 작품이 보이는지 확인합니다.
-
-> **처음 발행하면 샘플 작품 5개와 `assets/projects/`의 샘플 이미지는 사라지고 시트의 작품으로 바뀝니다.** `data/projects.json`은 시트 기준으로 매번 새로 만들어집니다.
-
-### 6-6. 수정 · 비공개 · 삭제
-
+### 수정 · 비공개 · 삭제
 | 하고 싶은 일 | 방법 |
 |---|---|
-| 내용 수정 | 시트에서 셀을 고친 뒤 **포트폴리오 › 지금 전체 동기화** |
-| 비공개로 전환 | 시트에서 `공개 여부`를 `비공개`로 바꾸고 전체 동기화 → 사이트·JSON·이미지에서 제거 |
-| 삭제 | 시트에서 행을 삭제하고 전체 동기화 |
-| 순서 변경 | `정렬 순서` 열에 숫자 입력 후 전체 동기화 |
+| 폼 작품 내용 수정 | 시트 셀 수정 → **포트폴리오 › 지금 전체 동기화** |
+| 비공개 전환 | 시트에서 `공개 여부`를 `비공개`로 → 전체 동기화 (JSON과 이미지에서 제거) |
+| 삭제 | 시트에서 행 삭제 → 전체 동기화 |
+| 순서 | 시트에 `정렬 순서` 열을 만들고 숫자 입력 (작을수록 앞). 폼 작품은 항상 직접 만든 작품보다 앞에 표시 |
 
-> ⚠️ 공개 저장소에 한 번 올라간 이미지·내용은 삭제해도 **Git 이력에 남습니다.** 개인정보나 공개하면 안 되는 작품은 처음부터 `비공개`로 등록하세요.
+> ⚠️ 공개 저장소에 올라간 이미지와 내용은 삭제해도 Git 이력에 남습니다.
 
-### 6-7. 발행 방식 (Code.gs 동작)
-
+### 발행 방식
 1. `LockService`로 동시에 두 번 발행되지 않게 막습니다.
-2. 시트의 모든 행을 읽어 필수 항목·카테고리·링크·Vimeo 주소를 검증하고, **`공개`인 작품만** 데이터로 만듭니다. (공개 여부가 비어 있으면 안전하게 비공개로 처리)
-3. Drive 이미지 원본을 확인(형식·용량)하고 `assets/projects/<ID>/cover.jpg`, `detail-1.jpg`… 로 웹 게시용 사본을 만듭니다.
-4. 저장소의 현재 파일과 **Git blob SHA**를 비교해 **바뀐 파일만** 업로드합니다. 내용이 같으면 커밋하지 않습니다.
-5. 새 파일 · 바뀐 파일 · 삭제할 파일을 **하나의 커밋**으로 묶고, 마지막에 브랜치를 갱신합니다(`force: false`). 중간에 실패하면 브랜치가 바뀌지 않아 **사이트는 이전 상태 그대로** 유지됩니다.
-6. 결과와 경고(이미지 용량, 잘못된 링크 등)는 **발행 로그** 시트와 Apps Script 실행 기록에 남깁니다.
+2. 시트의 응답을 검증하고 `공개`인 작품만 데이터로 만듭니다. (공개 여부가 비어 있으면 비공개로 처리)
+3. 저장소의 `data/projects.json`을 읽어 **직접 만든 작품은 그대로 두고** 폼 작품만 바꿉니다.
+4. Drive 이미지 형식·용량을 확인하고 `assets/projects/<ID>/`에 웹용 사본을 만듭니다.
+5. Git blob SHA로 비교해 **바뀐 파일만** 올리고, 새 파일·바뀐 파일·지울 파일을 **하나의 커밋**으로 묶습니다. 마지막에 브랜치를 갱신하므로(`force:false`) 중간에 실패하면 사이트는 이전 상태 그대로입니다.
+6. 결과와 경고는 시트의 **발행 로그**에 남습니다.
 
----
+## 6. 보안 원칙
+- 토큰은 스크립트 속성에만. 저장소에는 토큰이 없습니다.
+- 비공개 폼 작품은 JSON에도 들어가지 않습니다.
+- 사이트는 데이터의 글자를 HTML로 해석하지 않도록 바꿔서(escape) 표시하고, 이미지 경로·링크·Vimeo 주소를 검증한 뒤 사용합니다.
+- Vimeo는 공식 주소와 숫자 ID만 허용하고 자동재생하지 않습니다.
 
-## 7. Vimeo 영상 등록
-
-1. [Vimeo](https://vimeo.com/)에 영상을 업로드합니다.
-2. 영상 설정에서 **공개 범위**와 **외부 사이트 임베드 허용**을 확인합니다. (비공개 링크는 `https://vimeo.com/123456789/abcdef` 처럼 해시가 붙은 주소를 그대로 입력)
-3. 폼에서 `작품 유형`을 `동영상` 또는 `이미지 + 동영상`으로 고르고, `Vimeo 영상 주소`, `영상 비율`, `영상 설명`을 입력합니다. 목록 썸네일로 쓸 `대표 이미지`도 첨부합니다.
-4. 영상 원본은 GitHub에 올리지 않습니다. 사이트는 검증된 주소로 `player.vimeo.com/video/ID` 플레이어만 불러옵니다.
-5. 배포된 사이트에서 재생 · 전체화면 · 모바일 세로 비율을 확인합니다.
-
-> 주소가 잘못되었거나 비어 있으면 상세 페이지에 `VIDEO COMING SOON`이 표시되고, 발행 로그에 경고가 남습니다. Vimeo 무료 요금제의 저장 용량과 임베드 옵션은 계정에 따라 다를 수 있습니다.
-
----
-
-## 8. 문제 해결
-
-| 증상 | 원인 · 해결 |
+## 7. 문제 해결
+| 증상 | 해결 |
 |---|---|
-| 사이트가 404 | `index.html`이 저장소 최상위가 아님. 또는 Pages 설정 전 / 배포 중(1~3분 대기) |
-| "Projects could not be loaded" | `data/projects.json`이 없거나 JSON 문법 오류. 로컬이라면 서버로 열기(4번 참고) |
-| 포트폴리오 메뉴가 안 보임 | 시트 새로고침. Apps Script를 **응답 시트에서** 열었는지 확인 |
-| 발행 로그: `401` | 토큰이 틀렸거나 만료 → 새 토큰을 만들어 `GITHUB_TOKEN` 교체 |
-| 발행 로그: `403` | 토큰 권한 부족 → Contents: **Read and write** 확인 |
-| 발행 로그: `404` | `GITHUB_OWNER` / `GITHUB_REPO` / `GITHUB_BRANCH` 오타, 또는 토큰에 이 저장소가 선택되지 않음 |
-| 발행 로그: `422` | 발행 중 저장소가 바뀜 → 전체 동기화를 다시 실행 |
-| 이미지가 안 보임 | HEIC 등 지원하지 않는 형식이거나 10MB 초과 → 발행 로그의 경고 확인 |
-| 영상이 안 보임 | Vimeo 임베드 허용 여부, 비공개 해시 포함 여부 확인 |
-
----
-
-## 9. 보안 원칙
-
-- GitHub 토큰은 Apps Script **스크립트 속성**에만 저장합니다. 저장소에는 토큰이 없습니다.
-- 토큰은 이 저장소 하나, Contents 쓰기 권한만, 만료일 지정.
-- 비공개 작품은 `projects.json`에도 들어가지 않습니다. (공개 저장소는 누구나 파일을 열어볼 수 있기 때문)
-- 응답 시트와 Drive 원본 폴더는 본인만 접근하도록 유지합니다.
-- 사이트는 데이터를 HTML로 해석하지 않고(`textContent`), 이미지 경로·링크·Vimeo 주소를 검증한 뒤 사용합니다.
-
-## 10. 검증 현황
-
-| 항목 | 상태 |
-|---|---|
-| 정적 레이아웃 · 갤러리 · 상세 템플릿 A/B/C · 반응형 | ✅ 브라우저에서 검증 (1440px / 390px) |
-| 비공개 작품 미표시, Vimeo 주소 검증, 라이트박스, 이전/다음 | ✅ 브라우저에서 검증 |
-| `Code.gs` 데이터 변환 · Vimeo 검증 · Git SHA · 커밋 구성 로직 | ✅ Google 서비스 없이 모의 테스트 (32개 통과) |
-| GitHub Pages 최초 배포 | ⬜ 실제 주소에서 확인 필요 |
-| 폼/시트 연결 · Apps Script 실제 발행 | ⬜ 계정 연결 후 실제 검증 필요 |
-| 등록 / 수정 / 삭제 / 비공개 전환 / 모바일 실기기 | ⬜ 실제 검증 필요 |
-
-자세한 개발 이력은 [Dev_status.md](Dev_status.md)를 참고하세요.
+| 작품이 하나도 안 보임 | `data/projects.json` 문법 오류 또는 파일 누락 |
+| 발행 로그: `projects.json가 저장소에 없습니다` | 새 사이트 파일을 먼저 GitHub에 올리기 |
+| 발행 로그: `401` / `403` / `404` | 토큰 만료 / 권한 부족 / 저장소 이름·토큰 대상 확인 |
+| 이미지가 안 보임 | HEIC 등 지원하지 않는 형식 또는 10MB 초과 → 발행 로그 확인 |
+| 영상이 안 보임 | Vimeo 임베드 허용 여부, 비공개 링크는 해시까지 입력했는지 확인 |

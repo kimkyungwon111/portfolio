@@ -1,189 +1,721 @@
 [
   {
-    "id": "01",
-    "title": "Objects of Attention",
-    "subtitle": "A study of everyday forms",
-    "category": "GRAPHIC",
+    "id": "hierarchy",
+    "cat": "illustration",
+    "title": "To Own, To Be Owned.",
+    "ko": "소유하는 자, 소유되는 자",
     "year": "2026",
-    "description": "A graphic exploration of overlooked objects and the visual language hidden in ordinary details.",
-    "concept": "Observing familiar forms from unfamiliar angles, then translating those discoveries into a compact visual system.",
-    "process": "Object photography → shape extraction → grid system → poster series",
-    "tools": [
-      "Illustrator",
-      "Photoshop"
+    "type": "Conceptual illustration",
+    "status": "Original artwork",
+    "img": "hierarchy.jpg",
+    "alt": "Illustrated tiers of human hierarchy with trees growing beyond the structure",
+    "desc": "인간이 만들어 낸 소유와 지배의 구조를 계층적인 피라미드 형태로 시각화한 일러스트레이션이다. 부와 권력에 따라 나뉜 사람들의 모습과 그 틀 바깥에 존재하는 자연을 대비시켜, 인간이 스스로 만든 질서의 의미를 되묻는다.",
+    "en": "A conceptual illustration that visualizes the human-made structures of ownership and domination. The stacked hierarchy contrasts status and power with the natural world that exists beyond its boundaries.",
+    "idea": "위쪽의 인물은 여유롭게 누워 있거나 앉아 있고, 아래로 갈수록 서거나 몸을 웅크린 채 구조를 떠받친다. 상층의 화려하고 풍부한 색채는 하층으로 내려갈수록 채도를 잃으며 권력의 불균형을 드러낸다. 그러나 나무는 인간이 정한 계층을 가로질러 자유롭게 자라난다. 인간이 자연을 자신의 아래에 있다고 여겨도, 자연은 그 질서 바깥에 존재한다는 점을 표현했다.",
+    "gallery": [
+      [
+        "hierarchy.jpg",
+        "Original illustration / 원본 일러스트"
+      ]
     ],
-    "role": "Concept, graphic design",
-    "cover": "",
-    "images": [
-      {
-        "src": "assets/projects/01/detail-1.svg",
-        "caption": "Poster 01 — reflected form"
-      },
-      {
-        "src": "assets/projects/01/detail-2.svg",
-        "caption": "Detail of the shape grid"
-      },
-      {
-        "src": "assets/projects/01/detail-3.svg",
-        "caption": "Poster series overview"
-      }
-    ],
-    "links": [],
-    "layout": "A",
-    "visibility": "public",
-    "mediaType": "image",
-    "vimeoUrl": "",
-    "videoRatio": "16:9",
-    "videoDescription": "",
-    "theme": "silver",
-    "createdAt": "2026-12-01T10:00:00+09:00",
-    "updatedAt": "2026-12-01T10:00:00+09:00"
+    "visibility": "public"
   },
   {
-    "id": "02",
-    "title": "A Small World",
-    "subtitle": "Characters and little narratives",
-    "category": "ILLUSTRATION",
+    "id": "act-i",
+    "cat": "illustration",
+    "title": "ACT I. DAILY LIFE",
+    "ko": "Our Town — 1막, 일상",
     "year": "2026",
-    "description": "An illustration study built around character, atmosphere and playful visual storytelling.",
-    "concept": "Building a small visual world through shape, color and expressive details.",
-    "process": "",
-    "tools": [
-      "Procreate",
-      "Photoshop"
+    "type": "Narrative illustration / Our Town series",
+    "status": "Original artwork",
+    "series": "our-town",
+    "img": "act-i.jpg",
+    "alt": "A woman looking out of a window at a milk delivery cart and quiet residential street",
+    "desc": "연극 《Our Town》의 첫 번째 막을 시각적으로 재해석한 일러스트레이션. 아침의 마을 풍경, 우유 배달부, 일상을 이어가는 사람들을 통해 익숙하고 평범한 하루의 정서를 담았다.",
+    "en": "The first illustration in the Our Town series captures the quiet rhythm of everyday life: a milk delivery, a familiar street, and an ordinary morning viewed from a window.",
+    "idea": "창문 안쪽에서 마을을 바라보는 구도는 관객이 일상의 한 장면을 직접 들여다보는 듯한 시선을 만든다. 부드러운 녹색과 따뜻한 색채, 종이 질감은 평온한 분위기를 더한다. 특별하지 않아 보이는 순간들이 삶을 이루는 소중한 조각이라는 메시지를 전하고자 했다.",
+    "gallery": [
+      [
+        "act-i.jpg",
+        "Original illustration / 원본 일러스트"
+      ]
     ],
-    "role": "Illustration",
-    "cover": "",
-    "images": [
-      {
-        "src": "assets/projects/02/detail-1.svg",
-        "caption": "Scene 01"
-      },
-      {
-        "src": "assets/projects/02/detail-2.svg",
-        "caption": "Character sheet"
-      },
-      {
-        "src": "assets/projects/02/detail-3.svg",
-        "caption": "Scene 02"
-      }
-    ],
-    "links": [],
-    "layout": "B",
-    "visibility": "public",
-    "mediaType": "image",
-    "vimeoUrl": "",
-    "videoRatio": "16:9",
-    "videoDescription": "",
-    "theme": "pink",
-    "createdAt": "2026-12-02T10:00:00+09:00",
-    "updatedAt": "2026-12-02T10:00:00+09:00"
+    "visibility": "public"
   },
   {
-    "id": "03",
-    "title": "기억도감 / Memory Index",
-    "subtitle": "An archive of personal objects",
-    "category": "EDITORIAL",
+    "id": "act-ii",
+    "cat": "illustration",
+    "title": "ACT II. LOVE AND MARRIAGE",
+    "ko": "Our Town — 2막, 사랑과 결혼",
+    "year": "2026",
+    "type": "Narrative illustration / Our Town series",
+    "status": "Original artwork",
+    "series": "our-town",
+    "img": "act-ii.jpg",
+    "alt": "A bride and groom standing before a minister in a symmetrical church interior",
+    "desc": "연극 《Our Town》의 두 번째 막을 시각적으로 재해석한 일러스트레이션. 결혼식 장면을 통해 서로 다른 두 사람이 하나의 삶을 함께 시작하는 순간과 그 의미를 표현했다.",
+    "en": "The second illustration in the Our Town series depicts a wedding ceremony, reflecting on the moment two lives come together and the promise of a shared future.",
+    "idea": "중앙에 신랑과 신부를 배치하고 교회의 아치형 창문과 양옆의 좌석을 대칭적으로 구성하여 결혼식의 엄숙함과 안정감을 살렸다. 흰색 웨딩드레스와 은은한 분홍빛, 보라색의 조화는 축복과 설렘, 새로운 삶을 앞둔 섬세한 감정을 전달한다.",
+    "gallery": [
+      [
+        "act-ii.jpg",
+        "Original illustration / 원본 일러스트"
+      ]
+    ],
+    "visibility": "public"
+  },
+  {
+    "id": "act-iii",
+    "cat": "illustration",
+    "title": "ACT III. DEATH",
+    "ko": "Our Town — 3막, 죽음",
+    "year": "2026",
+    "type": "Narrative illustration / Our Town series",
+    "status": "Original artwork",
+    "series": "our-town",
+    "img": "act-iii.jpg",
+    "alt": "A woman in a white dress sits among gravestones looking toward a distant town",
+    "desc": "연극 《Our Town》의 세 번째 막을 시각적으로 재해석한 일러스트레이션. 묘지에서 마을을 바라보는 인물의 뒷모습을 통해 삶과 죽음, 그리고 지나간 일상에 대한 그리움을 담았다.",
+    "en": "The final illustration in the Our Town series looks back on life from the stillness of a cemetery, contrasting the distant town with a quiet moment of remembrance.",
+    "idea": "어두운 녹색과 회색, 푸른빛의 낮은 채도를 통해 앞선 두 작품과 다른 고요하고 쓸쓸한 분위기를 만들었다. 묘지와 멀리 보이는 마을 사이에 자리한 인물은 삶을 한 발짝 떨어져 바라보는 시선을 상징한다. 평범했던 일상은 지나간 뒤에야 얼마나 소중했는지 깨닫게 된다는 여운을 남기고자 했다.",
+    "gallery": [
+      [
+        "act-iii.jpg",
+        "Original illustration / 원본 일러스트"
+      ]
+    ],
+    "visibility": "public"
+  },
+  {
+    "id": "designers-diary",
+    "cat": "illustration",
+    "title": "The designer's diary",
+    "ko": "디자이너의 일기",
     "year": "2025",
-    "description": "An editorial project that treats objects as fragments of memory and personal history.",
-    "concept": "Organizing memories like an index: each object becomes an entry, and each entry opens a story.",
-    "process": "Collecting objects → writing entries → indexing system → book layout and binding",
-    "tools": [
-      "InDesign",
-      "Illustrator"
+    "type": "Conceptual illustration / Design sketch",
+    "status": "Original artwork",
+    "img": "designers-diary.png",
+    "landscape": true,
+    "alt": "A vintage open sketchbook with marine life observations and designs for a seahorse wine glass and jellyfish chair",
+    "desc": "해양생물에서 영감을 얻어 가구와 생활 오브제를 디자인하는 가상의 디자이너의 일기를 상상한 일러스트레이션이다. 해마의 곡선, 소라의 유기적인 표면, 해파리의 유연한 형태와 물성에 주목하고, 자연에서 발견한 특징들이 새로운 디자인으로 발전하는 과정을 한 권의 스케치북에 담았다.",
+    "en": "An imagined diary of a designer who draws inspiration from marine life. Observations of seahorses, shells and jellyfish evolve into sketches for furniture and everyday objects, tracing a journey from nature to design.",
+    "idea": "왼쪽 페이지에는 해양생물의 형태와 특징에 대한 관찰을, 오른쪽에는 이를 응용한 와인잔과 의자의 아이디어를 배치했다. 해마의 형상과 소라의 질감은 와인잔의 기둥과 잔에, 해파리의 촉수와 부드러운 물성은 의자의 팔걸이와 형태에 반영했다. 오래된 종이 질감과 손글씨, 연필 스케치가 어우러진 구성을 통해 디자이너의 사적인 관찰과 상상, 아이디어가 발전하는 순간을 표현했다.",
+    "gallery": [
+      [
+        "designers-diary.png",
+        "The designer's diary"
+      ]
     ],
-    "role": "Editorial design, writing",
-    "cover": "",
-    "images": [
-      {
-        "src": "assets/projects/03/detail-1.svg",
-        "caption": "Cover and spine"
-      },
-      {
-        "src": "assets/projects/03/detail-2.svg",
-        "caption": "Index spread"
-      },
-      {
-        "src": "assets/projects/03/detail-3.svg",
-        "caption": "Object entry spread"
-      }
-    ],
-    "links": [],
-    "layout": "C",
-    "visibility": "public",
-    "mediaType": "image",
-    "vimeoUrl": "",
-    "videoRatio": "16:9",
-    "videoDescription": "",
-    "theme": "cream",
-    "createdAt": "2026-12-03T10:00:00+09:00",
-    "updatedAt": "2026-12-03T10:00:00+09:00"
+    "visibility": "public"
   },
   {
-    "id": "04",
-    "title": "Soft Signals",
-    "subtitle": "Identity system exploration",
-    "category": "BRANDING",
-    "year": "2025",
-    "description": "A visual identity study exploring the relationship between softness, clarity and recognition.",
-    "concept": "Creating a flexible identity language through a restrained palette and a set of adaptable graphic elements.",
-    "process": "Keyword research → symbol sketches → color and type system → applications",
-    "tools": [
-      "Illustrator",
-      "Photoshop"
-    ],
-    "role": "Brand identity",
-    "cover": "",
-    "images": [
-      {
-        "src": "assets/projects/04/detail-1.svg",
-        "caption": "Symbol variations"
-      },
-      {
-        "src": "assets/projects/04/detail-2.svg",
-        "caption": "Application mockup"
-      },
-      {
-        "src": "assets/projects/04/detail-3.svg",
-        "caption": "Color and type system"
-      }
-    ],
-    "links": [],
-    "layout": "C",
-    "visibility": "public",
-    "mediaType": "mixed",
-    "vimeoUrl": "",
-    "videoRatio": "1:1",
-    "videoDescription": "A short motion study of the identity's graphic elements.",
-    "theme": "lilac",
-    "createdAt": "2026-12-04T10:00:00+09:00",
-    "updatedAt": "2026-12-04T10:00:00+09:00"
-  },
-  {
-    "id": "05",
-    "title": "Moving Matter",
-    "subtitle": "Motion / video experiment",
-    "category": "MOTION",
+    "id": "cake",
+    "deck": true,
+    "cat": "branding",
+    "title": "CAKE CLUB",
+    "ko": "우리, 케이크클럽에서 만나!",
     "year": "2026",
-    "description": "A moving-image experiment exploring rhythm, transition, texture and the behavior of visual forms over time.",
-    "concept": "Using motion as another design material.",
-    "process": "",
-    "tools": [
-      "After Effects",
-      "Premiere Pro"
+    "type": "Brand identity / Character / Web experience",
+    "status": "Team project · AI-assisted production",
+    "completed": true,
+    "img": "cake-cover.png",
+    "alt": "A pink whipped-cream character blowing out a candle on a Cake Club birthday cake",
+    "desc": "축하하고 싶은 순간은 많지만 시간과 거리의 제약으로 함께하기 어려운 사람들을 위해 기획한 온라인 파티 브랜드다. 케이크클럽은 초대 링크 하나로 친구들이 모여 각자의 마음을 담아 3D 케이크를 꾸미고, 편지를 쓰며, 함께 촛불을 끄는 실시간 파티 경험을 제안한다. 축하를 단순히 메시지나 선물로 전달하는 것을 넘어 함께 만드는 경험으로 확장하고, 파티가 끝난 뒤에도 케이크와 편지, 기념사진을 추억으로 간직할 수 있도록 설계했다.",
+    "en": "Cake Club is a virtual celebration brand designed to bring friends together across distance and busy schedules. Through a shared link, participants decorate a 3D cake, leave personal messages, celebrate together in a virtual party room and preserve their shared memories.",
+    "idea": "Create, Celebrate, Remember의 세 가지 경험을 중심으로 브랜드를 설계했다. 케이크 가게처럼 달콤하고 따뜻한 분위기를 표현하기 위해 말랑한 필기체 로고, 코랄과 파스텔 컬러, 생크림 모양에서 출발한 캐릭터 ‘크리미’를 개발했다. 각기 다른 맛과 색을 가진 캐릭터, 취향에 맞게 꾸밀 수 있는 케이크와 테마별 파티룸을 통해 하나의 일관된 브랜드 세계관을 구현했다. 웹 서비스와 크리스마스 스토리텔링 광고, 미니게임형 영상 광고까지 연결해 브랜드의 경험을 확장했으며, 팀 프로젝트에서 AI를 활용해 기획·이미지 생성·웹 개발·영상 제작을 진행하고 반복적인 수정과 검증으로 완성도를 높였다.",
+    "gallery": [
+      [
+        "cake-cover.png",
+        "CAKE CLUB — Key visual"
+      ],
+      [
+        "cake-slide-01.jpg",
+        "CAKE CLUB 발표 자료 1 페이지"
+      ],
+      [
+        "cake-slide-02.jpg",
+        "CAKE CLUB 발표 자료 2 페이지"
+      ],
+      [
+        "cake-slide-03.jpg",
+        "CAKE CLUB 발표 자료 3 페이지"
+      ],
+      [
+        "cake-slide-04.jpg",
+        "CAKE CLUB 발표 자료 4 페이지"
+      ],
+      [
+        "cake-slide-05.jpg",
+        "CAKE CLUB 발표 자료 5 페이지"
+      ],
+      [
+        "cake-slide-06.jpg",
+        "CAKE CLUB 발표 자료 6 페이지"
+      ],
+      [
+        "cake-slide-07.jpg",
+        "CAKE CLUB 발표 자료 7 페이지"
+      ],
+      [
+        "cake-slide-08.jpg",
+        "CAKE CLUB 발표 자료 8 페이지"
+      ],
+      [
+        "cake-slide-09.jpg",
+        "CAKE CLUB 발표 자료 9 페이지"
+      ],
+      [
+        "cake-slide-10.jpg",
+        "CAKE CLUB 발표 자료 10 페이지"
+      ],
+      [
+        "cake-slide-11.jpg",
+        "CAKE CLUB 발표 자료 11 페이지"
+      ],
+      [
+        "cake-slide-12.jpg",
+        "CAKE CLUB 발표 자료 12 페이지"
+      ],
+      [
+        "cake-slide-13.jpg",
+        "CAKE CLUB 발표 자료 13 페이지"
+      ],
+      [
+        "cake-slide-14.jpg",
+        "CAKE CLUB 발표 자료 14 페이지"
+      ],
+      [
+        "cake-slide-15.jpg",
+        "CAKE CLUB 발표 자료 15 페이지"
+      ],
+      [
+        "cake-slide-16.jpg",
+        "CAKE CLUB 발표 자료 16 페이지"
+      ],
+      [
+        "cake-slide-17.jpg",
+        "CAKE CLUB 발표 자료 17 페이지"
+      ],
+      [
+        "cake-slide-18.jpg",
+        "CAKE CLUB 발표 자료 18 페이지"
+      ],
+      [
+        "cake-slide-19.jpg",
+        "CAKE CLUB 발표 자료 19 페이지"
+      ],
+      [
+        "cake-slide-20.jpg",
+        "CAKE CLUB 발표 자료 20 페이지"
+      ],
+      [
+        "cake-slide-21.jpg",
+        "CAKE CLUB 발표 자료 21 페이지"
+      ],
+      [
+        "cake-slide-22.jpg",
+        "CAKE CLUB 발표 자료 22 페이지"
+      ],
+      [
+        "cake-slide-23.jpg",
+        "CAKE CLUB 발표 자료 23 페이지"
+      ],
+      [
+        "cake-slide-24.jpg",
+        "CAKE CLUB 발표 자료 24 페이지"
+      ],
+      [
+        "cake-slide-25.jpg",
+        "CAKE CLUB 발표 자료 25 페이지"
+      ],
+      [
+        "cake-slide-26.jpg",
+        "CAKE CLUB 발표 자료 26 페이지"
+      ],
+      [
+        "cake-slide-27.jpg",
+        "CAKE CLUB 발표 자료 27 페이지"
+      ]
     ],
-    "role": "Motion design, editing",
-    "cover": "",
-    "images": [],
-    "links": [],
-    "layout": "A",
-    "visibility": "public",
-    "mediaType": "video",
-    "vimeoUrl": "",
-    "videoRatio": "16:9",
-    "videoDescription": "Add the Vimeo link when the final video is ready.",
-    "theme": "dark",
-    "createdAt": "2026-12-05T10:00:00+09:00",
-    "updatedAt": "2026-12-05T10:00:00+09:00"
+    "visibility": "public"
+  },
+  {
+    "id": "oav",
+    "cat": "branding",
+    "title": "Private Wellness Lounge OAV",
+    "ko": "자신만의 리듬을 찾는 웰니스 라운지",
+    "year": "2026",
+    "type": "Brand identity / Spatial concept / Packaging",
+    "status": "Original artwork",
+    "completed": true,
+    "deck": true,
+    "keepDeckFirst": true,
+    "img": "oav-cover.jpg",
+    "alt": "OAV 로고와 PRIVATE WELLNESS CAPSULE 서체 및 로고 그리드",
+    "desc": "OAV는 바쁜 도시의 일상에서 잠시 벗어나 자신만의 리듬을 되찾는 프라이빗 웰니스 라운지 브랜드 기획이다. Oasis와 Wave에서 출발한 이름으로, 온전히 자신에게 집중할 수 있는 공간과 각자의 속도로 흐르는 리듬을 의미한다. “Find Your Own Rhythm”이라는 콘셉트를 중심으로 휴식, 몰입, 자기관리, 여유의 경험을 제안한다.",
+    "idea": "Deep Calm, Real Focus, Beauty Care, Slow Sip의 네 가지 캡슐 존을 구성하고 각각의 경험을 곡선과 점으로 이루어진 독자적인 그래픽 심볼로 표현했다. 세이지 그린과 뉴트럴 컬러, 자연광의 그림자와 물결의 질감, 유기적인 공간 형태를 결합해 차분한 감각을 전달한다. 로고와 패턴에서 공간 사인, 패키지, 캔들, 티 제품까지 일관된 시각 언어로 확장한 브랜드 아이덴티티 프로젝트다. 공간 이미지와 제품은 브랜드 콘셉트를 시각화한 목업이다.",
+    "gallery": [
+      [
+        "oav-slide-01.jpg",
+        "OAV — Presentation 01"
+      ],
+      [
+        "oav-slide-02.jpg",
+        "OAV — Presentation 02"
+      ],
+      [
+        "oav-slide-03.jpg",
+        "OAV — Presentation 03"
+      ],
+      [
+        "oav-slide-04.jpg",
+        "OAV — Presentation 04"
+      ],
+      [
+        "oav-slide-05.jpg",
+        "OAV — Presentation 05"
+      ],
+      [
+        "oav-slide-06.jpg",
+        "OAV — Presentation 06"
+      ],
+      [
+        "oav-slide-07.jpg",
+        "OAV — Presentation 07"
+      ],
+      [
+        "oav-slide-08.jpg",
+        "OAV — Presentation 08"
+      ],
+      [
+        "oav-slide-09.jpg",
+        "OAV — Presentation 09"
+      ],
+      [
+        "oav-slide-10.jpg",
+        "OAV — Presentation 10"
+      ],
+      [
+        "oav-slide-11.jpg",
+        "OAV — Presentation 11"
+      ],
+      [
+        "oav-slide-12.jpg",
+        "OAV — Presentation 12"
+      ],
+      [
+        "oav-slide-13.jpg",
+        "OAV — Presentation 13"
+      ],
+      [
+        "oav-slide-14.jpg",
+        "OAV — Presentation 14"
+      ],
+      [
+        "oav-slide-15.jpg",
+        "OAV — Presentation 15"
+      ],
+      [
+        "oav-slide-16.jpg",
+        "OAV — Presentation 16"
+      ],
+      [
+        "oav-slide-17.jpg",
+        "OAV — Presentation 17"
+      ],
+      [
+        "oav-slide-18.jpg",
+        "OAV — Presentation 18"
+      ],
+      [
+        "oav-slide-19.jpg",
+        "OAV — Presentation 19"
+      ],
+      [
+        "oav-slide-20.jpg",
+        "OAV — Presentation 20"
+      ],
+      [
+        "oav-slide-21.jpg",
+        "OAV — Presentation 21"
+      ],
+      [
+        "oav-slide-22.jpg",
+        "OAV — Presentation 22"
+      ],
+      [
+        "oav-slide-23.jpg",
+        "OAV — Presentation 23"
+      ],
+      [
+        "oav-slide-24.jpg",
+        "OAV — Presentation 24"
+      ],
+      [
+        "oav-slide-25.jpg",
+        "OAV — Presentation 25"
+      ],
+      [
+        "oav-slide-26.jpg",
+        "OAV — Presentation 26"
+      ],
+      [
+        "oav-slide-27.jpg",
+        "OAV — Presentation 27"
+      ],
+      [
+        "oav-slide-28.jpg",
+        "OAV — Presentation 28"
+      ],
+      [
+        "oav-slide-29.jpg",
+        "OAV — Presentation 29"
+      ],
+      [
+        "oav-slide-30.jpg",
+        "OAV — Presentation 30"
+      ],
+      [
+        "oav-slide-31.jpg",
+        "OAV — Presentation 31"
+      ],
+      [
+        "oav-slide-32.jpg",
+        "OAV — Presentation 32"
+      ],
+      [
+        "oav-slide-33.jpg",
+        "OAV — Presentation 33"
+      ],
+      [
+        "oav-slide-34.jpg",
+        "OAV — Presentation 34"
+      ],
+      [
+        "oav-slide-35.jpg",
+        "OAV — Presentation 35"
+      ]
+    ],
+    "visibility": "public"
+  },
+  {
+    "id": "insurance-first",
+    "cat": "marketing",
+    "title": "2030의 일상에 보험을 더하다",
+    "ko": "처음이라 서툰 너의 오늘을 위해",
+    "year": "2026",
+    "type": "Integrated marketing campaign / KOSAC",
+    "status": "KOSAC 지역대회 진출 및 입상",
+    "award": true,
+    "completed": true,
+    "deck": true,
+    "img": "kosac-cover.jpg",
+    "alt": "푸른 하늘과 손글씨로 표현한 처음이라 캠페인의 메인 비주얼",
+    "desc": "보험을 낯설고 복잡하게 느끼는 2030세대를 대상으로 삼성화재의 보험 인식을 개선하기 위해 기획한 통합 마케팅 캠페인이다. 보험에 대한 거리감을 상품 자체에 대한 반감보다 첫 선택에서 오는 막막함으로 바라보았다. ‘처음이라 서툰 너의 오늘을 위해’라는 메시지 아래 독립, 첫 출근, 혼자 아픈 날 등 사회초년생이 마주하는 다양한 처음의 순간에 공감하고, 보험을 권하기보다 일상의 첫 선택을 응원하는 브랜드로 삼성화재를 재해석했다.",
+    "en": "An integrated marketing campaign proposal for Samsung Fire & Marine Insurance, designed to improve insurance perceptions among people in their twenties and thirties. By empathizing with the uncertainty of first experiences in adulthood, the campaign reframes insurance as a supportive part of everyday life.",
+    "idea": "인지와 공감이 행동으로 이어지도록 숏폼 영상 시리즈, #처음_고백합니다 챌린지, 디지털 광고를 기획하고, FBTI 테스트와 AI 상담을 통해 보험 탐색의 심리적 장벽을 낮추고자 했다. 응원트럭, 응원 키트, 옥외광고를 통해 다양한 일상 접점으로 경험을 확장했다. KOSAC 지역대회 진출 및 입상 기획안으로, 제시된 전략과 성과 지표는 실제 집행 결과가 아닌 캠페인 제안 및 목표다.",
+    "gallery": [
+      [
+        "kosac-cover.jpg",
+        "Key visual"
+      ],
+      [
+        "kosac-slide-01.jpg",
+        "캠페인 기획서 1 페이지"
+      ],
+      [
+        "kosac-slide-02.jpg",
+        "캠페인 기획서 2 페이지"
+      ],
+      [
+        "kosac-slide-03.jpg",
+        "캠페인 기획서 3 페이지"
+      ],
+      [
+        "kosac-slide-04.jpg",
+        "캠페인 기획서 4 페이지"
+      ],
+      [
+        "kosac-slide-05.jpg",
+        "캠페인 기획서 5 페이지"
+      ],
+      [
+        "kosac-slide-06.jpg",
+        "캠페인 기획서 6 페이지"
+      ],
+      [
+        "kosac-slide-07.jpg",
+        "캠페인 기획서 7 페이지"
+      ],
+      [
+        "kosac-slide-08.jpg",
+        "캠페인 기획서 8 페이지"
+      ],
+      [
+        "kosac-slide-09.jpg",
+        "캠페인 기획서 9 페이지"
+      ],
+      [
+        "kosac-slide-10.jpg",
+        "캠페인 기획서 10 페이지"
+      ],
+      [
+        "kosac-slide-11.jpg",
+        "캠페인 기획서 11 페이지"
+      ],
+      [
+        "kosac-slide-12.jpg",
+        "캠페인 기획서 12 페이지"
+      ],
+      [
+        "kosac-slide-13.jpg",
+        "캠페인 기획서 13 페이지"
+      ],
+      [
+        "kosac-slide-14.jpg",
+        "캠페인 기획서 14 페이지"
+      ],
+      [
+        "kosac-slide-15.jpg",
+        "캠페인 기획서 15 페이지"
+      ],
+      [
+        "kosac-slide-16.jpg",
+        "캠페인 기획서 16 페이지"
+      ],
+      [
+        "kosac-slide-17.jpg",
+        "캠페인 기획서 17 페이지"
+      ],
+      [
+        "kosac-slide-18.jpg",
+        "캠페인 기획서 18 페이지"
+      ],
+      [
+        "kosac-slide-19.jpg",
+        "캠페인 기획서 19 페이지"
+      ],
+      [
+        "kosac-slide-20.jpg",
+        "캠페인 기획서 20 페이지"
+      ],
+      [
+        "kosac-slide-21.jpg",
+        "캠페인 기획서 21 페이지"
+      ],
+      [
+        "kosac-slide-22.jpg",
+        "캠페인 기획서 22 페이지"
+      ],
+      [
+        "kosac-slide-23.jpg",
+        "캠페인 기획서 23 페이지"
+      ],
+      [
+        "kosac-slide-24.jpg",
+        "캠페인 기획서 24 페이지"
+      ]
+    ],
+    "visibility": "public"
+  },
+  {
+    "id": "lyrics-collection",
+    "cat": "editorial",
+    "title": "Lyrics collection",
+    "ko": "가사집 — 소녀의 감정 아카이브",
+    "year": "2025",
+    "type": "Editorial design / Print",
+    "status": "Original artwork",
+    "completed": true,
+    "editorialPages": true,
+    "img": "lyrics-mockup.png",
+    "alt": "하트와 곡선 펜스가 그려진 민트색 가사집의 접이식 목업",
+    "desc": "어린 시절 소녀가 마주하는 솔직한 감정을 기록하기 위해 기획한 가사집이다. 좋아하는 사람을 향한 순수한 애정, 들키고 싶은 마음, 다툼과 설렘 사이의 변화, 식어가는 관계를 회복하려는 시도, 친구를 향한 질투까지 다섯 곡에 담긴 서로 다른 감정을 시각적으로 해석했다. 아직 마음을 정리하는 데 서툰 소녀가 그때그때 느낀 감정을 다이어리에 적어 내려가듯, 하나의 서사보다 순간의 감정과 그 진폭에 집중했다.",
+    "en": "A lyrical archive of the unfiltered emotions of adolescence. Five songs are interpreted through distinct graphic languages, capturing tenderness, longing, playful conflict, disappointment and jealousy as intimate fragments of a diary.",
+    "idea": "노래의 리듬, 정서, 가사 구조를 각각의 시각적 문법으로 번역했다. 파스텔 컬러와 질감, 장식적 모티프를 공통으로 사용하되 각 페이지는 서로 다른 구성 방식으로 감정의 온도와 리듬을 전달한다. 접이식 형태를 통해 개별 페이지와 전체 구성을 함께 감상할 수 있도록 했다.",
+    "gallery": [
+      [
+        "lyrics-spread-01.jpg",
+        "펼침면 01 — 표지와 두 곡",
+        ""
+      ],
+      [
+        "lyrics-spread-02.jpg",
+        "펼침면 02 — 세 곡의 시각적 해석",
+        ""
+      ],
+      [
+        "lyrics-page-01.png",
+        "Cover — 자라나는 마음",
+        "자라나는 하트를 하트 모양의 펜스 뒤에 배치했다. 펜스는 감정을 보호하고 타인과 거리를 두기 위한 경계인 동시에, 숨기고 싶은 감정이 조금씩 드러나는 틈이 된다. 그 너머로 희미하게 보이는 하트는 마음을 감추고 싶으면서도 누군가 알아주길 바라는 사춘기 소녀의 모순된 감정을 상징한다."
+      ],
+      [
+        "lyrics-page-02.png",
+        "Busy Boy — 주혜린",
+        "일렉트로닉 팝 특유의 전자적인 사운드를 오래된 컴퓨터의 팝업 창과 픽셀 그래픽으로 표현했다. 화면에 반복해서 등장하는 창들은 바쁜 상대를 걱정하고 아끼는 마음이 억누를 수 없을 만큼 계속 떠오르는 모습을 나타낸다. 보랏빛 컬러와 작은 캐릭터 이미지로 순수하고 넘쳐나는 설렘을 담았다."
+      ],
+      [
+        "lyrics-page-03.png",
+        "미행 (그림자: Shadow) — f(x)",
+        "좋아하는 사람에게 마음을 들키고 싶어 하는 소녀의 감정을 그림자의 시점과 연결했다. 인물과 가사를 수직으로 반전시켜 마치 그림자가 따라오는 듯한 구성을 만들었고, 또 다른 자신이 자신에게 보내는 애정으로도 해석했다. 동화책을 떠올리게 하는 장식과 몽환적인 색채는 현실과 상상이 겹치는 감정 세계를 표현한다."
+      ],
+      [
+        "lyrics-page-04.png",
+        "Kiss! — 주혜린",
+        "다투다가도 다시 설레는 연애 감정의 불규칙한 변화를 낱말 게임과 지뢰찾기처럼 표현했다. 가사를 한 글자씩 격자에 배치하고 꽃 모양을 반복해 끊어 부르는 음악의 리듬과 예측하기 어려운 감정의 움직임을 시각화했다."
+      ],
+      [
+        "lyrics-page-05.png",
+        "딸기게임 (Strawberry Cheesegame) — KiiKii",
+        "친구를 향한 질투와 호감이 뒤섞이며 마음이 바뀌는 과정을 순서도 형태로 구성했다. 화살표를 따라 시선이 여러 방향으로 이동하는 구조는 생각과 감정이 복잡하게 얽히는 모습을 나타낸다. 흐릿한 하프톤 배경과 섬세한 장식으로 감정의 밀도를 표현했다."
+      ],
+      [
+        "lyrics-page-06.png",
+        "여자가 남자에게 바라는 11가지 — 박지윤",
+        "관계의 변화 앞에서 느끼는 서운함과 기대를 조립 설명서 형식으로 재해석했다. 조각난 하트와 나사, 열한 가지 조립 단계는 상처받은 마음을 다시 맞추고 회복하려는 시도를 상징한다. 차가운 파란색으로 가사에 흐르는 차분한 실망과 감정의 온도를 표현했다."
+      ]
+    ],
+    "visibility": "public"
+  },
+  {
+    "id": "helvetica",
+    "cat": "editorial",
+    "title": "ON HELVETICA",
+    "ko": "Helvetica 연구 시리즈 — 찬성의 관점",
+    "year": "2025",
+    "type": "Book design / Typography research",
+    "spec": "A5 · 32p · 사철 제본",
+    "status": "Original artwork",
+    "completed": true,
+    "printGrid": true,
+    "img": "helvetica-main.jpg",
+    "alt": "붉은색으로 Light, Regular, BOLD를 구성한 ON HELVETICA 책 펼침면 목업",
+    "desc": "Helvetica를 둘러싼 상반된 시선을 탐구하는 연구 시리즈의 첫 번째 책이다. 질서, 명료함, 기능성, 시스템, 보편성의 관점에서 서체의 구조와 미덕을 분석하고 실제 사용 사례를 아카이빙한다. Helvetica가 선택되는 이유와 그 선택의 역할을 이해하는 데 초점을 맞추었다.",
+    "idea": "글자의 크기, 장평, 자간을 분석하고 구조를 해체하는 페이지를 통해 서체의 형태적 특성을 시각화했다. 스위스 국기를 연상시키는 붉은 컬러로 통일하고 정돈된 그리드를 활용해 Helvetica의 명료하고 정석적인 인상을 책 자체의 조형 언어로 표현했다. 반대의 관점을 다룬 별개의 책 BREAK THE GRID!와 함께 독자가 스스로 서체에 대한 판단을 내리도록 질문을 던진다. “당신은 왜 Helvetica를 선택했는가, 그 선택이 어떤 역할을 하고 있는가?”",
+    "gallery": [
+      [
+        "helvetica-spread-01.jpg",
+        "ON HELVETICA — 펼침면 01"
+      ],
+      [
+        "helvetica-spread-02.jpg",
+        "ON HELVETICA — 펼침면 02"
+      ],
+      [
+        "helvetica-spread-03.jpg",
+        "ON HELVETICA — 펼침면 03"
+      ],
+      [
+        "helvetica-spread-04.jpg",
+        "ON HELVETICA — 펼침면 04"
+      ],
+      [
+        "helvetica-spread-05.jpg",
+        "ON HELVETICA — 펼침면 05"
+      ],
+      [
+        "helvetica-spread-06.jpg",
+        "ON HELVETICA — 펼침면 06"
+      ],
+      [
+        "helvetica-mockup-02.jpg",
+        "ON HELVETICA — 내지와 표지 목업"
+      ],
+      [
+        "helvetica-mockup-06.jpg",
+        "ON HELVETICA — 후면 표지"
+      ]
+    ],
+    "seriesGallery": [
+      [
+        "helvetica-mockup-01.jpg",
+        "ON HELVETICA와 BREAK THE GRID! 두 권의 시리즈 목업"
+      ]
+    ],
+    "visibility": "public"
+  },
+  {
+    "id": "break-the-grid",
+    "cat": "editorial",
+    "title": "BREAK THE GRID!",
+    "ko": "Helvetica 연구 시리즈 — 반대의 관점",
+    "year": "2025",
+    "type": "Book design / Typography research",
+    "spec": "A5 · 32p · 사철 제본",
+    "status": "Original artwork",
+    "completed": true,
+    "printGrid": true,
+    "freeGrid": true,
+    "img": "break-grid-main.jpg",
+    "alt": "오렌지색 종이에 원형 구멍을 뚫어 뒤쪽 이미지를 드러낸 BREAK THE GRID! 펼침면 사진",
+    "desc": "Helvetica의 보편성과 중립성이 반복적인 시각 환경 속에서 획일성과 피로감으로 이어질 수 있다는 문제의식에서 출발한 책이다. Helvetica에 비판적인 디자이너의 작업과 대체 서체를 살펴보며, 서체 선택이 지닌 표현의 다양성과 개성에 대해 탐구한다.",
+    "idea": "ON HELVETICA의 정돈된 시각 체계와 대조적으로 컬러 오버레이, 비정형 레이아웃, 직접 편집한 이미지 위에 더한 손글씨를 통해 생동감 있는 지면을 구성했다. 서로 다른 질감의 종이를 삽입하고 원형 구멍을 뚫어 페이지를 넘기는 과정에서 이미지와 색이 새롭게 겹쳐 보이도록 설계했다. 서체에 대한 비판적 시각을 책의 내용뿐 아니라 물성과 구조 자체로 표현하고자 했다.",
+    "gallery": [
+      [
+        "break-grid-01.jpg",
+        "BREAK THE GRID! — 실버 표지 목업"
+      ],
+      [
+        "break-grid-02.jpg",
+        "BREAK THE GRID! — 표지와 내지 구성 목업"
+      ],
+      [
+        "break-grid-03.jpg",
+        "BREAK THE GRID! — 펼친 표지"
+      ],
+      [
+        "break-grid-04.jpg",
+        "BREAK THE GRID! — 형광 그린 내지"
+      ],
+      [
+        "break-grid-05.jpg",
+        "BREAK THE GRID! — 목차와 손글씨"
+      ],
+      [
+        "break-grid-06.jpg",
+        "BREAK THE GRID! — 이미지 콜라주와 펼침 구조"
+      ],
+      [
+        "break-grid-07.jpg",
+        "BREAK THE GRID! — 이미지 위 손글씨 실험"
+      ],
+      [
+        "break-grid-09.jpg",
+        "BREAK THE GRID! — 옐로우 타이포그래피"
+      ],
+      [
+        "break-grid-10.jpg",
+        "BREAK THE GRID! — 컬러 오버레이와 이미지 편집"
+      ],
+      [
+        "break-grid-11.jpg",
+        "BREAK THE GRID! — 결론 페이지"
+      ]
+    ],
+    "seriesGallery": [
+      [
+        "helvetica-mockup-01.jpg",
+        "ON HELVETICA와 BREAK THE GRID! 두 권의 시리즈 목업"
+      ]
+    ],
+    "visibility": "public"
+  },
+  {
+    "id": "lego-ad",
+    "cat": "marketing",
+    "title": "LEGO Ad video",
+    "ko": "레고의 조형적 특징을 활용한 영상 광고",
+    "year": "2026",
+    "type": "Motion graphics / Video advertising",
+    "status": "Original artwork",
+    "completed": true,
+    "img": "lego-ad-cover-yellow.png",
+    "alt": "선명한 노란색 배경 위에 배치된 LEGO 로고",
+    "video": "lego-ad.mp4",
+    "desc": "레고 블록 특유의 원형 돌기와 사각형 구조를 모션 그래픽으로 재해석한 영상 광고다. 선명한 원색과 기하학적 형태, 블록이 쌓이고 결합되는 움직임을 활용해 레고의 놀이성과 창의적인 조립 경험을 표현했다.",
+    "en": "A motion graphics advertisement inspired by the distinctive circular studs and rectangular shapes of LEGO bricks. Bold primary colors and playful stacking movements express the joy of building.",
+    "idea": "레고 블록의 형태와 색을 그래픽 요소로 단순화하고, 타이포그래피와 장면 전환을 리듬감 있게 구성해 조립의 즐거움과 브랜드의 경쾌한 인상을 전달하고자 했다.",
+    "gallery": [],
+    "visibility": "public"
   }
 ]
